@@ -10,7 +10,7 @@ interface ProjectProps {
 export default function Project({ onOpen }: ProjectProps) {
   return (
     <section className="mt-14 sm:mt-16" id="projects">
-      <SectionHeading kicker="Proyek" title="Latest Projects" />
+      <SectionHeading kicker="Proyek" title="Proyek Terbaru" />
       <CardGrid items={PROJECTS} onOpen={onOpen} />
     </section>
   );

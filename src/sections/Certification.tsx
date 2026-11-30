@@ -68,7 +68,7 @@ export default function Certification() {
       <SectionHeading
         kicker="Sertifikasi"
         title="Pelatihan & Sertifikasi"
-        subtitle="Daftar sertifikat keahlian di bidang software engineering, data science, dan AI."
+        subtitle="Daftar sertifikat keahlian di bidang rekayasa perangkat lunak, sains data, dan kecerdasan buatan (AI)."
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">

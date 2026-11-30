@@ -29,7 +29,7 @@ export interface CardItem {
   name: string;
   org: string;
   period: string;
-  category?: 'Mobile (Flutter)' | 'Fullstack & Web' | 'Data Science & AI' | 'IoT & Embedded' | string;
+  category?: 'Web & Fullstack' | 'Mobile (Flutter)' | 'IoT & Robotika' | string;
   desc: string;
   bullets: string[];
   images: SlideImage[];
@@ -37,6 +37,8 @@ export interface CardItem {
   highlights?: string[];
   widget?: CardWidgetData;
   wide?: boolean;
+  /** Untuk pengurutan: YYYYMM akhir periode, contoh 202604 */
+  sortKey?: number;
 }
 
 export interface CertItem {

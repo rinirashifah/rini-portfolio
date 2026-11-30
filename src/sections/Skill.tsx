@@ -9,22 +9,32 @@ interface SkillCategory {
 
 const skillCategories: SkillCategory[] = [
   {
-    title: 'Languages',
+    title: 'Bahasa Pemrograman',
     icon: '💻',
-    badgeColor: 'border-[#e91e8c]/30 bg-[#e91e8c]/[0.08] text-[#880e4f] dark:text-[#ff85c8] dark:bg-[#e91e8c]/15',
-    items: ['Python', 'Golang', 'Dart', 'JavaScript', 'SQL', 'C / C++'],
+    badgeColor:
+      'border-[#e91e8c]/30 bg-[#e91e8c]/[0.08] text-[#880e4f] dark:text-[#ff85c8] dark:bg-[#e91e8c]/15',
+    items: ['PHP', 'JavaScript', 'TypeScript', 'Python', 'Go (Golang)', 'Dart', 'C/C++'],
   },
   {
-    title: 'Web & Enterprise',
+    title: 'Pengembangan Web & Enterprise',
     icon: '🚀',
-    badgeColor: 'border-[#0891b2]/30 bg-[#0891b2]/[0.08] text-[#0e7490] dark:text-[#67e8f9] dark:bg-[#0891b2]/15',
-    items: ['Odoo ERP', 'React.js', 'Next.js 14', 'Flutter', 'Laravel', 'REST API', 'Tailwind CSS'],
+    badgeColor:
+      'border-[#0891b2]/30 bg-[#0891b2]/[0.08] text-[#0e7490] dark:text-[#67e8f9] dark:bg-[#0891b2]/15',
+    items: ['Next.js', 'React.js', 'Laravel', 'Tailwind CSS', 'Odoo ERP', 'REST API'],
   },
   {
-    title: 'Data & Tools',
-    icon: '📊',
-    badgeColor: 'border-[#b8860b]/30 bg-[#ffd700]/[0.12] text-[#854d0e] dark:text-[#fde047] dark:bg-[#ffd700]/15',
-    items: ['Machine Learning', 'Data Analysis', 'PostgreSQL', 'Git / GitHub', 'Supabase / Firebase', 'Arduino / ESP32'],
+    title: 'Pengembangan Mobile & IoT',
+    icon: '📱',
+    badgeColor:
+      'border-[#059669]/30 bg-[#059669]/[0.08] text-[#047857] dark:text-[#6ee7b7] dark:bg-[#059669]/15',
+    items: ['Flutter', 'Arduino', 'ESP32'],
+  },
+  {
+    title: 'Tools & Basis Data',
+    icon: '🗄️',
+    badgeColor:
+      'border-[#b8860b]/30 bg-[#ffd700]/[0.12] text-[#854d0e] dark:text-[#fde047] dark:bg-[#ffd700]/15',
+    items: ['Git & GitHub', 'MySQL', 'PostgreSQL', 'Supabase', 'Firebase'],
   },
 ];
 
@@ -33,11 +43,11 @@ export default function Skill() {
     <section className="mt-14 sm:mt-20" id="skills">
       <SectionHeading
         kicker="Keahlian"
-        title="Skill & Engineering Stack"
-        subtitle="Teknologi dan tools yang sering saya gunakan dalam pengembangan perangkat lunak."
+        title="Keahlian & Teknologi"
+        subtitle="Bahasa pemrograman, kerangka kerja, dan perangkat basis data yang sering saya gunakan dalam pengembangan perangkat lunak."
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
         {skillCategories.map((cat) => (
           <div
             key={cat.title}
@@ -47,7 +57,7 @@ export default function Skill() {
             <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-[#e91e8c] via-[#ffd700] to-[#ff85c8] opacity-80" />
 
             <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff0f7] text-xl shadow-xs dark:bg-[#2a001f]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff0f7] text-xl shadow-sm dark:bg-[#2a001f]">
                 {cat.icon}
               </span>
               <div>

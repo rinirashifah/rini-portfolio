@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import profileImg from '../assets/Profile.png';
 import CvModal from '../components/CvModal';
 
 export default function Hero() {
@@ -8,23 +7,10 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative -mx-4 overflow-hidden rounded-b-[32px] px-4 pb-10 pt-7 transition-all duration-300 sm:-mx-6 sm:px-8 sm:pb-14 sm:pt-12 lg:-mx-10 lg:px-12"
+      className="relative -mx-4 overflow-hidden rounded-b-[32px] px-4 pb-10 pt-24 transition-all duration-300 sm:-mx-6 sm:px-8 sm:pb-14 sm:pt-28 lg:-mx-10 lg:px-12 lg:pt-32"
       style={{ background: 'var(--hero-grad)' }}
     >
-      <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-7 py-3 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 md:py-8 lg:gap-16 lg:py-12">
-        {/* Profile Photo */}
-        <div className="relative mx-auto w-fit animate-fadeUp-d1 md:order-last md:mx-0">
-          <div className="ring ring2 hidden sm:block" />
-          <div className="ring ring1 hidden sm:block" />
-          <div className="relative z-10 rounded-[28px] p-1.5 bg-gradient-to-tr from-[#ffd700] via-[#ffb3dc] to-[#ffd700] shadow-[0_16px_48px_rgba(233,30,140,.4)]">
-            <img
-              src={profileImg}
-              alt="Rini Rashifah"
-              className="h-[210px] w-[165px] rounded-[24px] object-cover sm:h-[280px] sm:w-[220px] lg:h-[320px] lg:w-[250px]"
-            />
-          </div>
-        </div>
-
+      <div className="mx-auto max-w-[1000px] py-3 md:py-6 lg:py-8">
         {/* Hero Text Content */}
         <div className="animate-fadeUp w-full min-w-0 text-left">
           {/* Badge */}
@@ -32,7 +18,7 @@ export default function Hero() {
             className="mb-4 inline-flex max-w-full items-center rounded-full bg-[#ffd700] px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-[1.2px] text-[#880e4f] shadow-md sm:mb-5 sm:px-5 sm:text-[11px] sm:tracking-[1.5px]"
             style={{ boxShadow: '0 4px 14px rgba(255,215,0,.45)' }}
           >
-            ✦ Informatics Graduate · Full Stack Developer ✦
+            ✦ Lulusan Teknik Informatika · Fullstack Web Dev ✦
           </div>
 
           {/* Headline */}
@@ -41,7 +27,7 @@ export default function Hero() {
             style={{ fontSize: 'clamp(32px, 8vw, 64px)' }}
           >
             <span className="text-white drop-shadow-sm">
-              Hi, Saya
+              Halo, Saya
             </span>
             <em
               className="mt-1 block pr-2"
@@ -58,8 +44,8 @@ export default function Hero() {
             </em>
           </h1>
 
-          <p className="mb-5 max-w-[500px] text-[14px] leading-[1.8] text-white/95 sm:text-[15.5px]">
-            Lulusan Teknik Informatika Universitas Langlangbuana dengan keahlian dalam web & mobile development (<span className="font-semibold text-[#ffd700]">React, Next.js, Flutter, Golang</span>) serta data science.
+          <p className="mb-5 max-w-[660px] text-[14px] leading-[1.8] text-white/95 sm:text-[15.5px]">
+            Lulusan Teknik Informatika Universitas Langlangbuana dengan keahlian dalam pengembangan web &amp; mobile (<span className="font-semibold text-[#ffd700]">Next.js, React, Laravel, Flutter, Golang</span>) serta sistem enterprise dan IoT.
           </p>
 
           {/* Quick Contact Chips */}
@@ -86,20 +72,20 @@ export default function Hero() {
             <button
               type="button"
               onClick={() => setIsCvOpen(true)}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#ffd700] px-7 py-3 text-sm font-extrabold text-[#880e4f] shadow-lg transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+              className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#ffd700] px-7 py-3 text-sm font-extrabold text-[#880e4f] shadow-lg transition-all hover:scale-[1.02] active:scale-95"
               style={{ boxShadow: '0 6px 20px rgba(255,215,0,.45)' }}
             >
-              <span>📄</span> Lihat CV & Portofolio
+              <span>📄</span> Lihat CV &amp; Portofolio
             </button>
             <a
               href="#projects"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white/60 bg-white/20 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-[1.02] active:scale-95"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white/60 bg-white/20 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:scale-[1.02] hover:bg-white/30 active:scale-95"
             >
               <span>💻</span> Lihat Proyek ↓
             </a>
             <a
               href="#contact"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/25 hover:scale-[1.02] active:scale-95"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white/30 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:scale-[1.02] hover:bg-white/25 active:scale-95"
             >
               <span>💬</span> Kontak Saya
             </a>
@@ -118,7 +104,7 @@ export default function Hero() {
                 href={s.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/40 bg-white/20 px-3.5 py-2 text-[12.5px] font-semibold text-white backdrop-blur-md transition-all hover:bg-white/35 hover:-translate-y-0.5 active:scale-95"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/40 bg-white/20 px-3.5 py-2 text-[12.5px] font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white/35 active:scale-95"
               >
                 {s.label}
               </a>

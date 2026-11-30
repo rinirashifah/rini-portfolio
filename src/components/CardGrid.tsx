@@ -28,13 +28,13 @@ function Card({ item, onOpen }: { item: CardItem; onOpen: (item: CardItem) => vo
         {/* Top Badges Row */}
         <div className="relative z-10 flex items-center justify-between gap-2">
           {/* Top Left Floating Pill */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold text-[#442337] shadow-xs backdrop-blur-md dark:border-pink-900/40 dark:bg-[#12000f]/90 dark:text-[#ffb3dc]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold text-[#442337] shadow-sm backdrop-blur-md dark:border-pink-900/40 dark:bg-[#12000f]/90 dark:text-[#ffb3dc]">
             {widget?.topPillLeft ? (
               <span>{widget.topPillLeft}</span>
             ) : (
               <span className="flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-[#e91e8c]" />
-                {item.category || 'Portfolio'}
+                {item.category || 'Portofolio'}
               </span>
             )}
           </div>
@@ -48,27 +48,24 @@ function Card({ item, onOpen }: { item: CardItem; onOpen: (item: CardItem) => vo
                   e.stopPropagation();
                   setViewMode((v) => (v === 'widget' ? 'photo' : 'widget'));
                 }}
-                title={viewMode === 'widget' ? 'Lihat Foto Asli' : 'Lihat Widget Mockup'}
-                className="cursor-pointer rounded-full border border-pink-200/80 bg-white/90 px-2 py-0.5 text-[10px] font-extrabold text-[#be123c] shadow-xs transition-colors hover:bg-pink-50 active:scale-95 dark:border-pink-900/40 dark:bg-[#12000f] dark:text-[#ff85c8]"
+                title={viewMode === 'widget' ? 'Lihat Foto Asli' : 'Lihat Tampilan Ringkas'}
+                className="cursor-pointer rounded-full border border-pink-200/80 bg-white/90 px-2 py-0.5 text-[10px] font-extrabold text-[#be123c] shadow-sm transition-colors hover:bg-pink-50 active:scale-95 dark:border-pink-900/40 dark:bg-[#12000f] dark:text-[#ff85c8]"
               >
-                {viewMode === 'widget' ? '🖼️ Foto' : '📱 Widget'}
+                {viewMode === 'widget' ? '🖼️ Foto' : '📱 Ringkas'}
               </button>
             )}
 
             <button
               type="button"
               onClick={() => onOpen(item)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-pink-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold text-[#442337] shadow-xs backdrop-blur-md transition-colors hover:border-[#e91e8c] hover:text-[#e91e8c] dark:border-pink-900/40 dark:bg-[#12000f]/90 dark:text-[#ffb3dc]"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-pink-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold text-[#442337] shadow-sm backdrop-blur-md transition-colors hover:border-[#e91e8c] hover:text-[#e91e8c] dark:border-pink-900/40 dark:bg-[#12000f]/90 dark:text-[#ffb3dc]"
             >
               {widget?.topPillRight ? (
                 <span>{widget.topPillRight}</span>
               ) : hasImages ? (
                 <span>📷 {item.images.length} Foto Lampiran</span>
               ) : (
-                <span className="flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Live Verified
-                </span>
+                <span>{item.links.length > 0 ? '🔗 Lihat Detail' : '📄 Lihat Detail'}</span>
               )}
             </button>
           </div>
@@ -115,7 +112,7 @@ function Card({ item, onOpen }: { item: CardItem; onOpen: (item: CardItem) => vo
               {/* Row 2: Secondary Info & Validation Tag */}
               <div className="my-2 flex items-center justify-between gap-2 rounded-xl bg-[#fff8fb] px-2.5 py-1.5 dark:bg-[#1f0219]">
                 <span className="truncate font-mono text-[11px] font-medium text-gray-700 dark:text-gray-300">
-                  {widget.subline1 || 'Sistem Terintegrasi & Siap Pakai'}
+                  {widget.subline1}
                 </span>
                 {widget.tag1 && (
                   <span className="shrink-0 rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[9.5px] font-extrabold text-[#be123c] dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
@@ -127,11 +124,10 @@ function Card({ item, onOpen }: { item: CardItem; onOpen: (item: CardItem) => vo
               {/* Row 3: Meta Left & Meta Right */}
               <div className="flex items-center justify-between text-[10.5px]">
                 <span className="flex items-center gap-1 font-medium text-gray-600 dark:text-gray-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span className="truncate">{widget.metaLeft || 'Database Connected'}</span>
+                  <span className="truncate">{widget.metaLeft}</span>
                 </span>
                 <span className="font-extrabold text-[#be123c] dark:text-[#ff85c8]">
-                  {widget.metaRight || 'Online'}
+                  {widget.metaRight}
                 </span>
               </div>
             </div>
@@ -163,9 +159,7 @@ function Card({ item, onOpen }: { item: CardItem; onOpen: (item: CardItem) => vo
 
         {/* Bottom Bar inside Preview Area */}
         <div className="absolute bottom-2 left-4 right-4 flex items-center justify-between text-[10px]">
-          <span className="rounded-md border border-pink-200/80 bg-white/90 px-2 py-0.5 font-mono text-[#612147] backdrop-blur-sm dark:border-pink-900/40 dark:bg-[#12000f]/90 dark:text-[#ffb3dc]">
-            {widget?.version || 'v2.4.0-stable'}
-          </span>
+          <span />
           <div className="flex items-center gap-1">
             <span className="h-1.5 w-1.5 rounded-full bg-[#e91e8c]" />
             <span className="h-1.5 w-1.5 rounded-full bg-pink-300 dark:bg-pink-900" />
@@ -239,52 +233,40 @@ function Card({ item, onOpen }: { item: CardItem; onOpen: (item: CardItem) => vo
   );
 }
 
+function matchesCategory(item: CardItem, cat: string): boolean {
+  if (cat === 'Semua') return true;
+  if (item.category === cat) return true;
+
+  const keyStr = `${item.key} ${item.name} ${item.tags.map((t) => t.label).join(' ')}`.toLowerCase();
+  if (cat === 'Mobile (Flutter)') {
+    return keyStr.includes('flutter') || keyStr.includes('mobile') || keyStr.includes('bkad') || keyStr.includes('closet');
+  }
+  if (cat === 'Web & Fullstack') {
+    return keyStr.includes('react') || keyStr.includes('next') || keyStr.includes('photobooth') || keyStr.includes('web') || keyStr.includes('odoo');
+  }
+  if (cat === 'IoT & Robotika') {
+    return keyStr.includes('arduino') || keyStr.includes('esp32') || keyStr.includes('robot') || keyStr.includes('latihhobi');
+  }
+  return false;
+}
+
 export default function CardGrid({ items, onOpen, showFilters = true }: CardGridProps) {
   const [activeCategory, setActiveCategory] = useState<string>('Semua');
   const [sortOrder, setSortOrder] = useState<'latest' | 'oldest'>('latest');
 
-  // Available categories based on items or predefined tabs matching Image 1
-  const categories = [
-    'Semua',
-    'Mobile (Flutter)',
-    'Fullstack & Web',
-    'Data Science & AI',
-    'IoT & Embedded',
-  ];
+  const categories = ['Semua', 'Web & Fullstack', 'Mobile (Flutter)', 'IoT & Robotika'];
 
-  // Filter items by category
-  const filtered = items.filter((item) => {
-    if (activeCategory === 'Semua') return true;
-    if (item.category === activeCategory) return true;
+  const filtered = items.filter((item) => matchesCategory(item, activeCategory));
 
-    // Fallback tag-based matching if category field isn't set
-    const keyStr = (item.key + ' ' + item.name + ' ' + item.tags.map((t) => t.label).join(' ')).toLowerCase();
-    if (activeCategory === 'Mobile (Flutter)') {
-      return keyStr.includes('flutter') || keyStr.includes('mobile') || keyStr.includes('bkad') || keyStr.includes('closet');
-    }
-    if (activeCategory === 'Fullstack & Web') {
-      return keyStr.includes('react') || keyStr.includes('next') || keyStr.includes('photobooth') || keyStr.includes('yayasan') || keyStr.includes('web') || keyStr.includes('odoo');
-    }
-    if (activeCategory === 'Data Science & AI') {
-      return keyStr.includes('science') || keyStr.includes('data') || keyStr.includes('machine') || keyStr.includes('vinix');
-    }
-    if (activeCategory === 'IoT & Embedded') {
-      return keyStr.includes('arduino') || keyStr.includes('esp32') || keyStr.includes('robot') || keyStr.includes('latihhobi');
-    }
-    return true;
-  });
-
-  // Sort items
   const sorted = [...filtered].sort((a, b) => {
-    if (sortOrder === 'oldest') {
-      return a.period.localeCompare(b.period);
-    }
-    return b.period.localeCompare(a.period);
+    const ka = a.sortKey ?? 0;
+    const kb = b.sortKey ?? 0;
+    return sortOrder === 'oldest' ? ka - kb : kb - ka;
   });
 
   return (
     <div>
-      {/* Top Filter and Sort Bar matching Image 1 */}
+      {/* Top Filter and Sort Bar */}
       {showFilters && (
         <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Category Filter Pills */}
@@ -293,15 +275,9 @@ export default function CardGrid({ items, onOpen, showFilters = true }: CardGrid
               const count =
                 cat === 'Semua'
                   ? items.length
-                  : items.filter((it) => {
-                      if (it.category === cat) return true;
-                      const k = (it.key + ' ' + it.name + ' ' + it.tags.map((t) => t.label).join(' ')).toLowerCase();
-                      if (cat === 'Mobile (Flutter)') return k.includes('flutter') || k.includes('closet') || k.includes('bkad');
-                      if (cat === 'Fullstack & Web') return k.includes('react') || k.includes('next') || k.includes('photobooth') || k.includes('yayasan');
-                      if (cat === 'Data Science & AI') return k.includes('data') || k.includes('science') || k.includes('vinix');
-                      if (cat === 'IoT & Embedded') return k.includes('arduino') || k.includes('robot') || k.includes('latihhobi');
-                      return false;
-                    }).length;
+                  : items.filter((it) => matchesCategory(it, cat)).length;
+
+              if (cat !== 'Semua' && count === 0) return null;
 
               const isActive = activeCategory === cat;
 
@@ -316,7 +292,7 @@ export default function CardGrid({ items, onOpen, showFilters = true }: CardGrid
                       : 'border border-pink-200/70 bg-[#fdeef5] text-[#553549] hover:bg-[#fcdde9] hover:text-[#e91e8c] dark:border-pink-900/30 dark:bg-[#1f0219] dark:text-[#e0b8cf] dark:hover:bg-[#2b0323]'
                   }`}
                 >
-                  {cat} {cat === 'Semua' ? `(${count})` : count > 0 ? `(${count})` : ''}
+                  {cat} ({count})
                 </button>
               );
             })}
@@ -330,10 +306,10 @@ export default function CardGrid({ items, onOpen, showFilters = true }: CardGrid
             <button
               type="button"
               onClick={() => setSortOrder((s) => (s === 'latest' ? 'oldest' : 'latest'))}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-pink-200/80 bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#be123c] shadow-xs transition-colors hover:border-[#e91e8c] hover:bg-[#fff0f7] dark:border-pink-900/40 dark:bg-[#1a0015] dark:text-[#ff85c8]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-pink-200/80 bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#be123c] shadow-sm transition-colors hover:border-[#e91e8c] hover:bg-[#fff0f7] dark:border-pink-900/40 dark:bg-[#1a0015] dark:text-[#ff85c8]"
             >
               <span>🎛️</span>
-              <span>{sortOrder === 'latest' ? 'Terbaru (2026 – 2024)' : 'Terlama (2024 – 2026)'}</span>
+              <span>{sortOrder === 'latest' ? 'Terbaru dulu' : 'Terlama dulu'}</span>
               <span className="text-[10px]">⌄</span>
             </button>
           </div>
